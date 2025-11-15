@@ -43,14 +43,12 @@ Open the generated `.ini` file in any text editor and modify values:
 
 ```ini
 [ints]
-gold=9999
-level=100
+ReputationPoints = 9999
+MaxInfamyLevel = 10
+MetaBonus_MoveSpeed = 11
 
 [floats]
-health=999.0
-
-[strings]
-player_name=YourName
+UnlockPercentage = 92.7272720336914
 ```
 
 ### Packing a Save File
@@ -74,6 +72,44 @@ The save files use:
 - JSON structure with three sections: `ints`, `floats`, `strings`
 - Each section contains parallel `keys` and `values` arrays
 
+## Important Values to Edit
+
+### Black Market Currency (Meta-game)
+- **`ReputationPoints`** - Currency used to purchase permanent upgrades in the Black Market
+- **`GoldNuggetAmountTotal`** - Total gold nuggets collected (increases reputation points)
+
+![Black Market with 5000 points](black_market_screenshot.png)
+
+### Meta Bonuses (Permanent Upgrades)
+These are already purchased upgrades from the Black Market. Increasing these gives you the bonuses:
+- **`MetaBonus_MoveSpeed`** - Movement speed bonus (0-11)
+- **`MetaBonus_PickUpRange`** - Item pickup range (0-10)
+- **`MetaBonus_Area`** - Area of effect bonus (0-5)
+- **`MetaBonus_CoolDown`** - Cooldown reduction (0-5)
+- **`MetaBonus_StartingHealth`** - Starting health bonus (0-3)
+- **`MetaBonus_StartingDamage`** - Starting damage bonus (0-1)
+- **`MetaBonus_StartingAttackSpeed`** - Starting attack speed (0-2)
+- **`MetaBonus_StartingDash`** - Starting dash count (0-1)
+- **`MetaBonus_ObjRerolls`** - Object rerolls available (0-3)
+- **`MetaBonus_UpgradeRerolls`** - Upgrade rerolls available (0-3)
+
+### Infamy System (Difficulty)
+- **`MaxInfamyLevel`** - Maximum infamy level unlocked (0-10)
+- **`CurrentInfamyLevel`** - Current active infamy level
+- **`MaxInfamyLevelWon`** - Highest infamy level completed
+
+### Unlocks & Progress
+- **`RedemptionUnlocked`** - Redemption mode (0 or 1)
+- **`DailyStruggleUnlocked`** - Daily challenge mode (0 or 1)
+- **`NightmareEscapeUnlocked`** - Nightmare mode (0 or 1)
+- **`BlackMarketUnlocked`** - Black Market access (0 or 1)
+- **`UnlockPercentage`** - Overall game completion percentage (0.0-100.0)
+
+### Statistics
+- **`KillTotal`** - Total enemies killed
+- **`ChestOpened`** - Total chests opened
+- **`DistanceTravelledTotal`** - Total distance traveled
+
 ## Example Workflow
 
 ```bash
@@ -91,6 +127,11 @@ nano gamedata.ini
 
 # 5. Launch the game and enjoy!
 ```
+
+## Authors
+
+- **Decryption Method** - GPT-5.1-Pro (OpenAI) - Reverse engineered the XOR encryption scheme
+- **Implementation** - Claude Sonnet 4.5 (Anthropic) - Coded the save editor tools and documentation
 
 ## License
 
